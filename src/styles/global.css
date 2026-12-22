@@ -1,1 +1,105 @@
-/* Farben und Schriften folgen mit dem Design. */
+@import '@fontsource/young-serif/latin-400.css';
+@import '@fontsource-variable/figtree';
+
+/* Farben der Website: hier ändern, dann ändert sich alles. */
+:root {
+  --gelb: #ffc93c;
+  --gelb-hell: #fff4d2;
+  --orange: #ee8420;
+  --orange-dunkel: #a94406; /* Links */
+  --text: #3a2210;
+  --text-leise: #74502f;
+  --karte: #fffdf6;
+  --linie: #efd595;
+
+  --titel: 'Young Serif', Georgia, serif;
+  --schrift: 'Figtree Variable', system-ui, sans-serif;
+  --wabe: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--text); }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--gelb-hell); color: var(--text);
+  font: 1.0625rem/1.65 var(--schrift);
+}
+main { flex: 1; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--orange-dunkel); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--orange-dunkel); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; overflow-wrap: break-word; hyphens: auto; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.35rem; }
+time { color: var(--text-leise); font-size: .95rem; }
+
+.breite { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.abschnitt { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.abschnitt + .abschnitt { padding-top: 0; }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--karte); }
+
+/* Kopf und Fuss */
+.kopf { background: var(--gelb); }
+.kopf .breite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem; }
+.marke { font: 1.4rem var(--titel); color: var(--text); text-decoration: none; }
+.kopf ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.kopf li a { display: block; padding-block: .5rem; color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
+.kopf li a:hover, .kopf li a[aria-current] { border-color: var(--orange-dunkel); }
+.fuss { background: var(--text); color: var(--gelb-hell); }
+.fuss .breite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.75rem; }
+.fuss a { color: var(--gelb); }
+
+/* Startseite: Foto in einer Wabe, daneben zwei kleine Waben */
+.auftakt { background: var(--gelb); overflow: hidden; }
+.auftakt .breite { display: grid; gap: 2rem; align-items: center; padding-block: 2rem 3.5rem; }
+.auftakt h1 { font-size: clamp(2.6rem, 7vw, 4.75rem); }
+.auftakt p { max-width: 34rem; font-size: 1.2rem; }
+.waben { position: relative; width: min(100%, 27rem); padding: 0 22% 0 0; margin-inline: auto; }
+.waben img { width: 100%; aspect-ratio: .866; object-fit: cover; clip-path: var(--wabe); }
+.waben::before, .waben::after { content: ''; position: absolute; width: 37.5%; aspect-ratio: .866; clip-path: var(--wabe); }
+.waben::before { right: 0; bottom: -9%; background: var(--orange); }
+.waben::after { right: 1%; top: -13%; background: var(--gelb-hell); }
+
+/* Blog */
+.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.75rem; margin-block: 1.75rem; }
+.karte { position: relative; display: flex; flex-direction: column; background: var(--karte); border-radius: 6px; overflow: hidden; }
+.karte img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.karte > div { padding: 1.25rem 1.4rem 1.5rem; }
+.karte h3 { margin-block: .3rem .6rem; }
+.karte h3 a { color: inherit; text-decoration: none; }
+.karte h3 a::after { content: ''; position: absolute; inset: 0; }
+.karte:hover h3 a { color: var(--orange-dunkel); text-decoration: underline; }
+.karte p { margin: 0; }
+
+.beitrag { max-width: 48rem; }
+.beitrag h1 { margin-block: .4rem 1.75rem; }
+.beitrag img { width: 100%; border-radius: 6px; }
+
+/* Fliesstext */
+.text { max-width: 42rem; }
+.text h2 { margin-block: 2.25rem .75rem; }
+.text img { margin-block: 2rem; }
+.beitrag .text { max-width: none; }
+.mit-foto { display: grid; gap: 2rem; margin-top: 1.75rem; }
+.mit-foto > img { width: 100%; border-radius: 6px; }
+.mit-foto .text > :first-child { margin-top: 0; }
+
+/* Töpferei und Malerei */
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem 1.75rem; align-items: end; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.galerie figure { margin: 0; }
+.galerie img { width: 100%; }
+.galerie figcaption { margin-top: .75rem; line-height: 1.4; }
+.galerie figcaption span { display: block; color: var(--text-leise); }
+.atelier { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
+.atelier a { color: var(--text); font: 1.35rem var(--titel); text-decoration: none; }
+.atelier a:hover { color: var(--orange-dunkel); text-decoration: underline; }
+.atelier img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: .75rem; }
+
+@media (min-width: 48rem) {
+  .auftakt .breite { grid-template-columns: 1.15fr 1fr; padding-block: 3.5rem 5rem; }
+  .mit-foto { grid-template-columns: 2fr 3fr; gap: 3rem; align-items: start; }
+  .atelier { grid-template-columns: 1fr 1fr; }
+}
