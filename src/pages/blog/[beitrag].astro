@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { beitraege, datumLang, link } from '../../lib/inhalte';
+
+export async function getStaticPaths() {
+  return (await beitraege()).map((b) => ({ params: { beitrag: b.id }, props: { b } }));
+}
+const { titel, datum, kurztext, titelbild, titelbildText } = Astro.props.b.data;
+const { Content } = await render(Astro.props.b);
+---
+<Layout titel={titel} beschreibung={kurztext}>
+  <article class="breite abschnitt beitrag">
+    <time datetime={datum.toISOString().slice(0, 10)}>{datumLang(datum)}</time>
+    <h1>{titel}</h1>
+    <Image src={titelbild} alt={titelbildText} width={1400} loading="eager" />
+    <div class="text"><Content /></div>
+    <p><a href={link('blog/')}>Zurück zum Blog</a></p>
+  </article>
+</Layout>

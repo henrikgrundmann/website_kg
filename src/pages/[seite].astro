@@ -1,0 +1,24 @@
+---
+// Baut jede Seite aus src/content/seiten/ (ausser der Startseite).
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Galerie from '../components/Galerie.astro';
+import { unterseiten } from '../lib/inhalte';
+
+export async function getStaticPaths() {
+  return (await unterseiten()).map((seite) => ({ params: { seite: seite.id }, props: { seite } }));
+}
+const { titel, foto, fotoText, galerie } = Astro.props.seite.data;
+const { Content } = await render(Astro.props.seite);
+---
+<Layout titel={titel}>
+  <div class="breite abschnitt">
+    <h1>{titel}</h1>
+    <div class:list={{ 'mit-foto': foto }}>
+      {foto && <Image src={foto} alt={fotoText} width={900} loading="eager" />}
+      <div class="text"><Content /></div>
+    </div>
+    {galerie.length > 0 && <Galerie werke={galerie} />}
+  </div>
+</Layout>

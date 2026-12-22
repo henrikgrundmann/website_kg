@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+
+interface Props { werke: CollectionEntry<'seiten'>['data']['galerie']; }
+// Grosse Ansicht verkleinert statt Original: lädt schneller und enthält keine Ortsdaten der Kamera.
+const werke = await Promise.all(
+  Astro.props.werke.map(async (w) => ({
+    ...w,
+    gross: (await getImage({ src: w.bild, width: Math.min(1800, w.bild.width) })).src,
+  })),
+);
+---
+<ul class="galerie">
+  {werke.map((w) => (
+    <li>
+      <figure>
+        <a href={w.gross} aria-label={`${w.titel}: Bild gross ansehen`}><Image src={w.bild} alt={w.titel} width={800} /></a>
+        <figcaption><strong>{w.titel}</strong>{w.details && <span>{w.details}</span>}</figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>

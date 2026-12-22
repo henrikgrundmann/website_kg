@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { WEBSITE } from '../website.config';
+import { link, unterseiten } from '../lib/inhalte';
+
+interface Props { titel?: string; beschreibung?: string; }
+const { titel, beschreibung = WEBSITE.beschreibung } = Astro.props;
+
+const menue = [
+  { text: 'Blog', href: link('blog/') },
+  ...(await unterseiten())
+    .filter((s) => s.data.menue !== undefined)
+    .map((s) => ({ text: s.data.titel, href: link(`${s.id}/`) })),
+];
+const hier = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel ? `${titel} · ${WEBSITE.titel}` : WEBSITE.titel}</title>
+    <meta name="description" content={beschreibung} />
+    {!WEBSITE.suchmaschinen && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt">Zum Inhalt</a>
+    <header class="kopf">
+      <div class="breite">
+        <a class="marke" href={link()}>{WEBSITE.titel}</a>
+        <nav aria-label="Hauptmenü">
+          <ul>
+            {menue.map((m) => (
+              <li><a href={m.href} aria-current={hier.startsWith(m.href) ? 'page' : undefined}>{m.text}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt"><slot /></main>
+    <footer class="fuss">
+      <div class="breite">
+        <span>© {new Date().getFullYear()} {WEBSITE.name}</span>
+        <a href={`mailto:${WEBSITE.email}`}>{WEBSITE.email}</a>
+      </div>
+    </footer>
+  </body>
+</html>

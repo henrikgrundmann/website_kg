@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { datumLang, link } from '../lib/inhalte';
+
+interface Props { beitrag: CollectionEntry<'blog'>; }
+const { id, data } = Astro.props.beitrag;
+---
+<article class="karte">
+  <Image src={data.titelbild} alt="" width={720} />
+  <div>
+    <time datetime={data.datum.toISOString().slice(0, 10)}>{datumLang(data.datum)}</time>
+    <h3><a href={link(`blog/${id}/`)}>{data.titel}</a>{data.entwurf && ' (Entwurf)'}</h3>
+    <p>{data.kurztext}</p>
+  </div>
+</article>

@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BeitragKarte from '../../components/BeitragKarte.astro';
+import { beitraege } from '../../lib/inhalte';
+const alle = await beitraege();
+---
+<Layout titel="Blog">
+  <div class="breite abschnitt">
+    <h1>Blog</h1>
+    {alle.length === 0 && <p>Noch keine Beiträge.</p>}
+    <div class="karten">{alle.map((b) => <BeitragKarte beitrag={b} />)}</div>
+  </div>
+</Layout>
